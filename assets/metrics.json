@@ -1,0 +1,14 @@
+{
+  "MLP": {
+    "test_accuracy": 0.9842,
+    "test_errors": 158,
+    "parameters": 235146,
+    "epochs_trained": 15
+  },
+  "CNN": {
+    "test_accuracy": 0.9923,
+    "test_errors": 77,
+    "parameters": 468202,
+    "epochs_trained": 15
+  }
+}

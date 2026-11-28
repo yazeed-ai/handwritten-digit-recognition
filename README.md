@@ -1,12 +1,12 @@
 # ✍️ Handwritten Digit Recognition — CNN + Live Demo
 
-A convolutional neural network that recognises handwritten digits (0–9) with **99.23% accuracy** on the MNIST test set, plus an interactive web demo where you draw a digit and the model predicts it in real time.
+A convolutional neural network that recognises handwritten digits (0–9) with **99.23% accuracy** on the MNIST test set, plus an interactive web demo where you draw a digit and the model predicts it in real time — **running entirely in the browser**.
 
-**▶ Live demo:** _coming soon on Hugging Face Spaces_
+**▶ Live demo:** [huggingface.co/spaces/yazeed-abdelhafez/handwritten-digit-recognition](https://huggingface.co/spaces/yazeed-abdelhafez/handwritten-digit-recognition)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-orange)
-![Gradio](https://img.shields.io/badge/Demo-Gradio-ff7c00)
+![ONNX](https://img.shields.io/badge/ONNX-Runtime%20Web-005ced)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 ---
@@ -58,7 +58,12 @@ A digit drawn on a canvas looks very different from an MNIST image, so the demo 
 
 Tested on 400 MNIST test digits placed at random sizes and positions on a 320×320 canvas: **98.75%** accuracy after preprocessing.
 
-**3. Demo** (`app.py`) — a Gradio app with a drawing canvas, the top-3 predictions, and a view of the 28×28 image the model actually receives.
+**3. In-browser demo** (`web/`)
+- The trained Keras model is exported to **ONNX** (`src/export_onnx.py`) and runs in the visitor's browser with **ONNX Runtime Web** — no server, instant predictions, and no data leaves the device.
+- The preprocessing above is ported to JavaScript (`web/preprocess.js`). Verified in Node with ONNX Runtime Web on 300 simulated drawings: **99.0%** accuracy, matching the Python pipeline.
+- Shows the prediction, the probability for every digit, and the 28×28 image the model actually receives.
+
+A Python/Gradio version of the demo (`app.py`) is also included for running locally.
 
 ---
 
@@ -66,10 +71,12 @@ Tested on 400 MNIST test digits placed at random sizes and positions on a 320×3
 
 ```
 handwritten-digit-recognition/
-├── app.py                      # Gradio demo
+├── web/                        # in-browser demo (HTML + JS + model.onnx)
+├── app.py                      # Gradio demo for running locally
 ├── src/
 │   ├── train.py                # training, evaluation, figures
-│   └── preprocess.py           # canvas drawing → MNIST-style input
+│   ├── preprocess.py           # canvas drawing → MNIST-style input
+│   └── export_onnx.py          # Keras → ONNX for the browser demo
 ├── models/mnist_cnn.keras      # trained CNN
 ├── assets/                     # figures and metrics.json
 ├── notebooks/train_colab.ipynb # run training in Google Colab
@@ -84,8 +91,11 @@ git clone https://github.com/yazeed-ai/handwritten-digit-recognition.git
 cd handwritten-digit-recognition
 pip install -r requirements.txt
 
-python app.py            # start the demo using the included model
+python app.py            # local Gradio demo using the included model
 python src/train.py      # (optional) retrain from scratch, ~15 epochs
+
+# browser demo: serve the web/ folder and open http://localhost:8000
+python -m http.server 8000 --directory web
 ```
 
 Or open `notebooks/train_colab.ipynb` in Google Colab to train on a free GPU.
@@ -96,7 +106,7 @@ Or open `notebooks/train_colab.ipynb` in Google Colab to train on a free GPU.
 
 This started as my final project for the **Practical AI Training** program at CYSTECH (Sep 2026): a scikit-learn MLP and SVM on the small built-in `digits` dataset (8×8 images), reaching **96.11%** accuracy. That version is kept in [`baseline/`](baseline/).
 
-I then extended it with the improvements listed in that presentation's "next steps": moving to full MNIST (28×28), replacing the MLP with a CNN, and building the interactive drawing demo.
+I then extended it with the improvements listed in that presentation's "next steps": moving to full MNIST (28×28), replacing the MLP with a CNN, and building the interactive drawing demo, deployed so it runs in the browser.
 
 | Version | Data | Model | Accuracy |
 |---|---|---|---|

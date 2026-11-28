@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handwritten Digit Recognition — Live Demo</title>
+  <meta name="description" content="Draw a digit and a CNN recognises it in your browser. 99.23% accuracy on MNIST.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>✍️ Handwritten Digit Recognition</h1>
+      <p class="lead">Draw a digit from 0 to 9. A convolutional neural network trained on MNIST
+        (<strong>99.23%</strong> test accuracy) recognises it — running entirely in your browser.</p>
+    </header>
+
+    <section class="demo">
+      <div class="panel">
+        <h2>Draw here</h2>
+        <canvas id="pad" width="280" height="280" aria-label="Drawing canvas"></canvas>
+        <div class="controls">
+          <button id="clear" type="button">Clear</button>
+          <span class="hint">Draw one large digit in the middle</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Prediction</h2>
+        <div id="result" class="result">
+          <span id="digit" class="digit">–</span>
+          <span id="confidence" class="confidence">Waiting for a drawing…</span>
+        </div>
+        <ol id="bars" class="bars"></ol>
+        <div class="seen">
+          <canvas id="seen" width="28" height="28" aria-label="What the model sees"></canvas>
+          <span>What the model sees<br><small>your drawing, cropped, resized and centred to 28×28 like MNIST</small></span>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" class="status">Loading model…</p>
+
+    <footer>
+      Built by <strong>Yazeed Abdel-Hafez</strong> ·
+      <a href="https://github.com/yazeed-ai/handwritten-digit-recognition" target="_blank" rel="noopener">Code &amp; results on GitHub</a> ·
+      <a href="https://www.linkedin.com/in/yazeed-ai" target="_blank" rel="noopener">LinkedIn</a>
+      <br><small>TensorFlow/Keras CNN exported to ONNX, run with ONNX Runtime Web. No data leaves your device.</small>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.min.js"></script>
+  <script src="preprocess.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

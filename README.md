@@ -117,5 +117,5 @@ I then extended it with the improvements listed in that presentation's "next ste
 
 ## Author
 
-**Yazeed Abdel-Hafez** — AI graduate, Al-Zaytoonah University of Jordan
+**Yazeed Abdelhafez** — AI graduate, Al-Zaytoonah University of Jordan
 [LinkedIn](https://www.linkedin.com/in/yazeed-ai) · [GitHub](https://github.com/yazeed-ai)
